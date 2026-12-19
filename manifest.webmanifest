@@ -1,0 +1,17 @@
+{
+  "name": "90 Day Challenge",
+  "short_name": "90 Day Challenge",
+  "description": "January\u2013March 2027 habit tracker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

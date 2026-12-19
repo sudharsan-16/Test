@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Your 90-day challenge habit tracker for January to March 2027.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>90 Day Challenge</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--line:#2c3c54;--gold:#f5c542;--gold2:#ffdf75;--text:#f5f7fb;--muted:#aab7c9;--green:#39c98a;--red:#ff7272}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2a43 0,#0b1220 55%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
+    .wrap{max-width:1100px;margin:auto;padding:18px 14px 42px}.hero{background:linear-gradient(125deg,#101827,#1b2b42 60%,#26364d);border:1px solid #34445b;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+    .hero:after{content:"90";position:absolute;right:12px;top:-28px;font-size:150px;font-weight:950;color:#ffffff08;pointer-events:none}
+    .eyebrow{color:var(--gold);font-weight:800;letter-spacing:.16em;font-size:.72rem}.hero h1{font-size:clamp(2rem,6vw,3.8rem);line-height:.98;margin:8px 0}.hero h1 span{color:var(--gold)}.sub{color:var(--muted);margin:8px 0 0}.quote{font-style:italic;color:#e8edf5;font-size:.9rem;margin-top:14px}
+    .topstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{display:block;font-size:1.45rem;color:var(--gold)}.stat small{color:var(--muted)}
+    .progressbar{height:9px;background:#29384e;border-radius:99px;overflow:hidden;margin-top:8px}.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f39b38);width:0%;border-radius:99px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.monthtabs{display:flex;gap:7px;flex:1}.tab,button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px;font-weight:750;cursor:pointer}.tab.active{background:var(--gold);color:#172033;border-color:var(--gold)}button.primary{background:var(--gold);color:#172033;border-color:var(--gold)}button:active,.tab:active{transform:scale(.98)}
+    .section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}.section h2{margin:0 0 12px;font-size:1.05rem}.habits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.habit{display:flex;gap:10px;align-items:flex-start;background:#1a2940;border:1px solid #2d4059;border-radius:13px;padding:11px;min-height:74px}.habit input{accent-color:var(--gold);width:20px;height:20px;margin:1px 0 0;flex:none}.habit .num{font-size:.72rem;color:var(--gold);font-weight:900}.habit b{display:block;font-size:.88rem;line-height:1.25}.habit small{color:var(--muted);font-size:.72rem}
+    .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.day{background:#19273b;border:1px solid #30425b;border-radius:12px;padding:9px 5px;text-align:center;min-height:78px;cursor:pointer}.day.today{outline:2px solid var(--gold)}.day.selected{background:#3b321b;border-color:var(--gold)}.day .date{font-weight:850;font-size:1rem}.day .dow{font-size:.65rem;color:var(--muted)}.mini{height:4px;background:#30425b;border-radius:9px;margin:7px 2px 0;overflow:hidden}.mini i{display:block;height:100%;background:var(--green)}
+    .dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.dayhead h2{margin:0}.pill{font-size:.72rem;color:var(--gold);background:#3a321c;border-radius:99px;padding:5px 9px;font-weight:800}
+    .reminder-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.reminder{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1a2940;border:1px solid #2d4059;padding:10px;border-radius:12px}.reminder label{font-size:.83rem;font-weight:700}.reminder input[type=time]{background:#0d1726;color:white;border:1px solid #40516a;border-radius:8px;padding:7px}
+    .note{color:var(--muted);font-size:.8rem;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap}.footer{text-align:center;color:var(--muted);font-size:.78rem;padding:22px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f5c542;color:#172033;padding:11px 16px;border-radius:12px;font-weight:800;box-shadow:0 8px 30px #0008;display:none;z-index:9}
+    @media(max-width:700px){.habits{grid-template-columns:repeat(2,minmax(0,1fr))}.topstats{gap:7px}.stat{padding:10px}.stat strong{font-size:1.2rem}.reminder-list{grid-template-columns:1fr}.day{min-height:68px}.wrap{padding:12px 10px 32px}}
+    @media(max-width:390px){.habits{grid-template-columns:1fr}.tab{padding:9px 10px;font-size:.8rem}.days{gap:4px}.day{padding:8px 2px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">JANUARY · FEBRUARY · MARCH 2027</div>
+    <h1>90 DAY <span>CHALLENGE</span></h1>
+    <p class="sub">9 habits. 90 days. No shortcuts. Lock in.</p>
+    <div class="quote">“Discipline is the bridge between goals and accomplishment.”</div>
+  </header>
+
+  <div class="topstats">
+    <div class="stat"><strong id="overall">0%</strong><small>Overall completion</small><div class="progressbar"><i id="overallbar"></i></div></div>
+    <div class="stat"><strong id="done">0 / 810</strong><small>Habits completed</small></div>
+    <div class="stat"><strong id="streak">0 days</strong><small>Perfect-day streak</small></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="monthtabs">
+      <button class="tab active" data-month="0">January</button>
+      <button class="tab" data-month="1">February</button>
+      <button class="tab" data-month="2">March</button>
+    </div>
+    <button id="todayBtn">Today</button>
+  </div>
+
+  <section class="section">
+    <div class="dayhead"><h2 id="monthTitle">January 2027</h2><span class="pill" id="monthProgress">0%</span></div>
+    <div class="days" id="calendar"></div>
+  </section>
+
+  <section class="section">
+    <div class="dayhead"><h2 id="selectedTitle">Daily habits</h2><span class="pill" id="dayScore">0 / 9</span></div>
+    <div class="habits" id="habitList"></div>
+  </section>
+
+  <section class="section">
+    <h2><span style="color:var(--gold)">⏰</span> Individual reminders</h2>
+    <p class="note">Choose a reminder time for each habit. Allow notifications when prompted. For reliable reminders, keep this app open in a browser tab; Android may pause timers when the app is closed or the phone is in battery-saving mode.</p>
+    <div class="actions" style="margin:10px 0 13px">
+      <button class="primary" id="enableNotifications">Enable notifications</button>
+      <button id="testReminder">Test notification</button>
+    </div>
+    <div class="reminder-list" id="reminders"></div>
+  </section>
+
+  <section class="section">
+    <h2>Backup & install</h2>
+    <div class="actions">
+      <button id="exportBtn">Export progress</button>
+      <label class="filebtn">Import progress <input id="importFile" type="file" accept="application/json" hidden></label>
+      <button id="installBtn" style="display:none">Install app</button>
+    </div>
+    <p class="note" style="margin-bottom:0">Your check-ins and reminder times are saved on this device. Export a backup before changing phones or clearing browser data. To install, host this folder on an HTTPS website, open it in Chrome on Android, then choose “Install app” or “Add to Home screen”.</p>
+  </section>
+  <div class="footer">BE FIT · STAY HEALTHY · LIVE HAPPY<br><b style="color:var(--gold)">DON'T STOP UNTIL YOU'RE PROUD.</b></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const habits = [
+  "Water & Monster only",
+  "No junk food",
+  "7–8 hours sleep",
+  "Gym 4× per week",
+  "Minimum 6K steps daily",
+  "No phone during meals",
+  "60 min outside daily",
+  "Be grateful daily",
+  "Track 2 daily wins"
+];
+const monthNames=["January","February","March"];
+const start=new Date(2027,0,1), end=new Date(2027,2,31);
+const keyDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const defaultState={checks:{},times:habits.map((_,i)=>["07:00","12:30","22:00","18:00","20:00","08:00","17:00","21:00","21:15"][i])};
+let state=load(), selected=new Date(2027,0,1), month=0, reminderTimers=[], deferredInstall=null;
+function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem("challenge90")||"{}")}}catch{return structuredClone(defaultState)}}
+function save(){localStorage.setItem("challenge90",JSON.stringify(state));renderStats()}
+function dayChecks(d){return state.checks[keyDate(d)]||Array(9).fill(false)}
+function validDate(y,m,d){return new Date(y,m,d)}
+function daysInMonth(m){return new Date(2027,m+1,0).getDate()}
+function monthTotal(m){let n=0;for(let d=1;d<=daysInMonth(m);d++)n+=dayChecks(validDate(2027,m,d)).filter(Boolean).length;return n}
+function renderCalendar(){
+ const el=document.getElementById("calendar");el.innerHTML="";
+ const count=daysInMonth(month);
+ for(let d=1;d<=count;d++){
+  const date=validDate(2027,month,d), checks=dayChecks(date), n=checks.filter(Boolean).length;
+  const div=document.createElement("button");div.className="day"+(keyDate(date)===keyDate(selected)?" selected":"");
+  div.innerHTML=`<div class="dow">${date.toLocaleDateString("en",{weekday:"short"})}</div><div class="date">${d}</div><div class="mini"><i style="width:${n/9*100}%"></i></div><div class="dow">${n}/9</div>`;
+  div.addEventListener("click",()=>{selected=date;renderCalendar();renderDay()});el.appendChild(div);
+ }
+ document.getElementById("monthTitle").textContent=monthNames[month]+" 2027";
+ document.getElementById("monthProgress").textContent=Math.round(monthTotal(month)/(daysInMonth(month)*9)*100)+"%";
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",+b.dataset.month===month));
+}
+function renderDay(){
+ const checks=dayChecks(selected), list=document.getElementById("habitList");list.innerHTML="";
+ document.getElementById("selectedTitle").textContent=selected.toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"});
+ document.getElementById("dayScore").textContent=checks.filter(Boolean).length+" / 9";
+ habits.forEach((h,i)=>{
+  const label=document.createElement("label");label.className="habit";
+  label.innerHTML=`<input type="checkbox" ${checks[i]?"checked":""}><span><span class="num">0${i+1}</span><b>${h}</b></span>`;
+  label.querySelector("input").addEventListener("change",e=>{const a=dayChecks(selected);a[i]=e.target.checked;state.checks[keyDate(selected)]=a;save();renderCalendar();renderDay()});
+  list.appendChild(label);
+ });
+}
+function renderStats(){
+ let total=0,completed=0,perfect=0;
+ for(let m=0;m<3;m++)for(let d=1;d<=daysInMonth(m);d++){total+=9;const a=dayChecks(validDate(2027,m,d));completed+=a.filter(Boolean).length;if(a.every(Boolean))perfect++}
+ document.getElementById("overall").textContent=Math.round(completed/total*100)+"%";
+ document.getElementById("overallbar").style.width=(completed/total*100)+"%";
+ document.getElementById("done").textContent=completed+" / "+total;
+ let streak=0;const today=new Date();let cursor=new Date(Math.min(today.getTime(),end.getTime()));if(cursor<start)cursor=new Date(start);
+ for(;cursor>=start;cursor.setDate(cursor.getDate()-1)){if(dayChecks(cursor).every(Boolean))streak++;else break}
+ document.getElementById("streak").textContent=streak+" days";
+}
+function renderReminders(){
+ const el=document.getElementById("reminders");el.innerHTML="";
+ habits.forEach((h,i)=>{const row=document.createElement("div");row.className="reminder";row.innerHTML=`<label>${String(i+1).padStart(2,"0")} · ${h}</label><input type="time" value="${state.times[i]}">`;
+ row.querySelector("input").addEventListener("change",e=>{state.times[i]=e.target.value;save();scheduleReminders()});el.appendChild(row)});
+}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+async function notify(title,body){if(!("Notification"in window)){toast("Notifications are not supported in this browser.");return}if(Notification.permission==="granted"){if("serviceWorker"in navigator){const reg=await navigator.serviceWorker.ready;reg.showNotification(title,{body,icon:"icon.svg",badge:"icon.svg",tag:title})}else new Notification(title,{body})}}
+function scheduleReminders(){
+ reminderTimers.forEach(clearTimeout);reminderTimers=[];
+ if(!("Notification"in window)||Notification.permission!=="granted")return;
+ const now=new Date();
+ habits.forEach((h,i)=>{const [hh,mm]=state.times[i].split(":").map(Number);let target=new Date();target.setHours(hh,mm,0,0);if(target<=now)target.setDate(target.getDate()+1);
+ const delay=target-now;const id=setTimeout(()=>{notify("90 Day Challenge · Habit "+(i+1),h+" — take a moment to check in.");scheduleReminders()},delay);reminderTimers.push(id)});
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{month=+b.dataset.month;selected=new Date(2027,month,1);renderCalendar();renderDay()}));
+document.getElementById("todayBtn").addEventListener("click",()=>{const n=new Date();if(n>=start&&n<=end){month=n.getMonth();selected=n}else{month=0;selected=new Date(2027,0,1)}renderCalendar();renderDay()});
+document.getElementById("enableNotifications").addEventListener("click",async()=>{if(!("Notification"in window)){toast("Notifications are not supported here.");return}const p=await Notification.requestPermission();if(p==="granted"){scheduleReminders();toast("Notifications enabled. Keep the app open for scheduled reminders.")}else toast("Notification permission was not granted.")});
+document.getElementById("testReminder").addEventListener("click",async()=>{if(!("Notification"in window)||Notification.permission!=="granted"){toast("Enable notifications first.");return}await notify("90 Day Challenge","Your reminders are working. Lock in!");});
+document.getElementById("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="90-day-challenge-backup.json";a.click();URL.revokeObjectURL(a.href)});
+document.getElementById("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.checks||!Array.isArray(x.times)||x.times.length!==9)throw Error();state=x;save();renderCalendar();renderDay();renderReminders();scheduleReminders();toast("Progress imported.")}catch{toast("That backup file is not valid.")}e.target.value=""});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;document.getElementById("installBtn").style.display="inline-block"});
+document.getElementById("installBtn").addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else toast("Use Chrome menu → Add to Home screen.")});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+renderStats();renderCalendar();renderDay();renderReminders();
+if(Notification.permission==="granted")scheduleReminders();
+</script>
+</body>
+</html>
